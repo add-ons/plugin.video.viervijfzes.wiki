@@ -264,6 +264,10 @@ Interesting urls:
 }
 ```
 
+* GET https://www.vier.be/api/video/e9c03e53-4895-47ed-a31e-03da9a0b6614
+
+* GET https://www.vier.be/api/program/7f9c4278-8372-47ef-9cc8-cc10c7b7c9f5
+
 * GET https://images.viervijfzes.be/www.vier.be/production/meta/tnwallpaper3840x2160demol2020-q5y6k8.jpg?auto=format&fit=crop&h=752&ixlib=php-1.1.0&q=85&w=1394&s=5f78f68246dc3f40673acaa2d5f21451
 
 * POST https://api.viervijfzes.be/email/change

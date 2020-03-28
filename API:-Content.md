@@ -1,20 +1,29 @@
 # Content API
 
-## Programs
+API Terminology:
+* `Program`: A tv show
+* `Page`: An episode of a tv show
+* `Playlist`: A season, or another collection of videos
+* `Video`: The video stream of an episode
 
-Programs can be scraped of the homepage of the channel from `a.program-overview__link`. We can find a `title` and a `path`.
+
+## Programs
+A list of programs can be scraped of the homepage of the channel from `a.program-overview__link`. We can find a `title` and a `path`.
 
 Examples:
 * https://www.vier.be/
 * https://www.vijf.be/
 * https://www.zestv.be/
 
+
 ## Program info
 
-The `path` can be used to generate a URL that we can fetch. On that page, we can extract a JSON from a `div` with an attribute `data-hero`.
+### Site API
+The `path` of the program can be used to generate a URL that we can fetch. On that page, we can extract a JSON from a `div` with an attribute `data-hero`.
+The same JSON is available trough an API, but we need to know the `programUuid` then.
 
-* GET https://www.vier.be/api/program/66c7e887-b468-4e2b-b0f1-534ffc51c327 (no auth needed)
-
+* GET `https://www.vier.be/{path}`
+* GET `https://www.vier.be/api/program/{programUuid}`
 ```json
 {
   "data": {
@@ -147,16 +156,279 @@ The `path` can be used to generate a URL that we can fetch. On that page, we can
 
 Examples:
 * https://www.vier.be/auwch
+* https://www.vier.be/api/program/66c7e887-b468-4e2b-b0f1-534ffc51c327
+
 * https://www.vijf.be/temptation-island
+* https://www.vijf.be/api/program/ce04df1b-4966-4aa3-82f3-2e76a5408a70
+
 * https://www.zestv.be/million-dollar-mile
+* https://www.zestv.be/api/program/d82bd1c3-1897-4165-9249-4c31192ad4a3
 
-# Braindump
-TODO
+### Backend API
+When we know the `programUuid`, we can also use the backend API to fetch some details. It contains less data though.
 
-Interesting urls:
+* GET `https://api.viervijfzes.be/content/{programUuid}` (authenticated)
+```json
+{
+    "image": {
+        "S": "https://images.viervijfzes.be/www.vier.be/production/meta/tnwallpaper3840x2160auwchs3-q5hc5b.jpg?auto=format&fit=crop&h=590&ixlib=php-1.1.0&q=95&w=410&s=c78feafe09676e4eace0fbd3065551b2"
+    },
+    "playlists": {
+        "M": {
+            "42a6f9fc-a451-44f3-9b9d-b9a38f1bebe8": {
+                "M": {
+                    "season": {
+                        "N": "3"
+                    },
+                    "last": {
+                        "M": {
+                            "duration": {
+                                "N": "1618"
+                            },
+                            "image": {
+                                "S": "https://images.viervijfzes.be/www.vier.be/production/meta/auwch-y03-e06-f0269535mp400143505still002-q7fpnb.jpg?auto=format&fit=crop&h=590&ixlib=php-1.1.0&q=95&w=410&s=e92aba74bc6498caebbc07bfe6d0ebfb"
+                            },
+                            "uuid": {
+                                "S": "8625f38c-97c0-4cd0-a216-cdeb18a128ab"
+                            },
+                            "url": {
+                                "S": "/video/auwch/auwch-s3/auwch-s3-aflevering-6"
+                            }
+                        }
+                    },
+                    "uuid": {
+                        "S": "42a6f9fc-a451-44f3-9b9d-b9a38f1bebe8"
+                    },
+                    "url": {
+                        "S": "/video/auwch/auwch-s3"
+                    },
+                    "first": {
+                        "M": {
+                            "duration": {
+                                "N": "1616"
+                            },
+                            "image": {
+                                "S": "https://images.viervijfzes.be/www.vier.be/production/meta/vlcsnap-2020-02-13-10h09m53s409-q5mzh1.png?auto=format&fit=crop&h=590&ixlib=php-1.1.0&q=95&w=410&s=2e47562baeaf78ebec6e7a9f41e57fc8"
+                            },
+                            "uuid": {
+                                "S": "5e9ef01e-70dd-436d-85ad-83fa0adbfb94"
+                            },
+                            "url": {
+                                "S": "/video/auwch/auwch-s3/auwch-s3-aflevering-1"
+                            }
+                        }
+                    }
+                }
+            },
+            "76f042d1-1cc1-46f6-9b39-61763c89330c": {
+                "M": {
+                    "season": {
+                        "N": "1"
+                    },
+                    "last": {
+                        "M": {
+                            "duration": {
+                                "N": "0"
+                            },
+                            "image": {
+                                "S": "https://images.viervijfzes.be/www.vier.be/production/meta/afl10-q0fwl4.png?auto=format&fit=crop&h=590&ixlib=php-1.1.0&q=95&w=410&s=842124e6bdd60ac4c952a8bf3dfac9cf"
+                            },
+                            "uuid": {
+                                "S": "11b729b0-783b-49c9-85d6-c6ea361802a2"
+                            },
+                            "url": {
+                                "S": "/video/auwch/auwch-seizoen-1/auwch-s1-aflevering-10"
+                            }
+                        }
+                    },
+                    "uuid": {
+                        "S": "76f042d1-1cc1-46f6-9b39-61763c89330c"
+                    },
+                    "url": {
+                        "S": "/video/auwch/auwch-seizoen-1"
+                    },
+                    "first": {
+                        "M": {
+                            "duration": {
+                                "N": "0"
+                            },
+                            "image": {
+                                "S": "https://images.viervijfzes.be/www.vier.be/production/meta/afl1-q0fvws.jpg?auto=format&fit=crop&h=590&ixlib=php-1.1.0&q=95&w=410&s=2dd61f816b4a36ce72fdee2abdd7fb70"
+                            },
+                            "uuid": {
+                                "S": "1843a82f-774b-4dff-bc0c-33f97e203053"
+                            },
+                            "url": {
+                                "S": "/video/auwch/auwch-seizoen-1/auwch-s1-aflevering-1"
+                            }
+                        }
+                    }
+                }
+            },
+            "353ba363-84f8-4225-ba85-566756b210ef": {
+                "M": {
+                    "season": {
+                        "N": "2"
+                    },
+                    "last": {
+                        "M": {
+                            "duration": {
+                                "N": "1610"
+                            },
+                            "image": {
+                                "S": "https://images.viervijfzes.be/www.vier.be/production/meta/koen-os0ux1-pk192f.png?auto=format&fit=crop&h=590&ixlib=php-1.1.0&q=95&w=410&s=8355ea5c19095edd18dec8a892e684f4"
+                            },
+                            "uuid": {
+                                "S": "74446180-8206-45ae-914c-1c1363e9a1c2"
+                            },
+                            "url": {
+                                "S": "/video/auwch/seizoen-2/auwch-s2-auwch-2-10"
+                            }
+                        }
+                    },
+                    "uuid": {
+                        "S": "353ba363-84f8-4225-ba85-566756b210ef"
+                    },
+                    "url": {
+                        "S": "/video/auwch/seizoen-2"
+                    },
+                    "first": {
+                        "M": {
+                            "duration": {
+                                "N": "1514"
+                            },
+                            "image": {
+                                "S": "https://images.viervijfzes.be/www.vier.be/production/meta/afl1auwch-os0the-pk14ya.jpg?auto=format&fit=crop&h=590&ixlib=php-1.1.0&q=95&w=410&s=f4d7b660b76c340491c50befa98407f1"
+                            },
+                            "uuid": {
+                                "S": "043c4c1a-8118-4e67-b443-86a6e241ecb7"
+                            },
+                            "url": {
+                                "S": "/video/auwch/seizoen-2/auwch-s2-auwch-2-1"
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "description": {
+        "S": "Auwch_ draait ook in dit 2de seizoen rond alledaagse pijnlijke en gênante situaties waarin Ben Segers en Axel Daeseleire voortdurend verzeild geraken. Met de gekende ongemakkelijke stiltes tot gevolg…"
+    },
+    "label": {
+        "S": "Auwch_"
+    },
+    "category": {
+        "M": {
+            "id": {
+                "S": "51821"
+            },
+            "label": {
+                "S": "Serie Komedie"
+            }
+        }
+    },
+    "uuid": {
+        "S": "66c7e887-b468-4e2b-b0f1-534ffc51c327"
+    },
+    "url": {
+        "S": "/auwch"
+    }
+}
+```
+
+Examples:
+* https://api.viervijfzes.be/content/66c7e887-b468-4e2b-b0f1-534ffc51c327
+* https://api.viervijfzes.be/content/ce04df1b-4966-4aa3-82f3-2e76a5408a70
+* https://api.viervijfzes.be/content/d82bd1c3-1897-4165-9249-4c31192ad4a3
+
+
+## Page info
+From the Program info, we can get a list of Episodes. Each episode has a `pageUuid`. The same information already exists in the Program info.
+
+* GET `https://www.vier.be/api/video/{pageUuid}`
+```json
+{
+  "autoplay": false,
+  "cimTag": "vid.tvi.ep.vod.free",
+  "createdDate": 1584045900,
+  "description": "\u003Cp\u003EDe foemp gaat trouwen met Livia. Axel en Ben kunnen natuurlijk niet ontbreken op zijn vrijgezellenfeestje, ook al is dat dik tegen de zin van Axel.\u003C\/p\u003E\r\n",
+  "duration": 1501,
+  "embedCta": null,
+  "enablePreroll": true,
+  "episodeNumber": 5,
+  "episodeTitle": "S3 - Aflevering 5",
+  "hasProductPlacement": true,
+  "image": "https:\/\/images.viervijfzes.be\/www.vier.be\/production\/meta\/auwch-y03-e05-f0269534mp400072208still004-q72m4w.jpg?auto=format\u0026fit=max\u0026h=720\u0026ixlib=php-1.1.0\u0026q=65\u0026w=1280\u0026s=380f5f672e083e32082f6ed4b081526d",
+  "isProtected": true,
+  "isSeekable": false,
+  "isStreaming": false,
+  "link": "\/video\/auwch\/auwch-s3\/auwch-s3-aflevering-5",
+  "midrollOffsets": [
+    808
+  ],
+  "pageInfo": {
+    "site": "vier",
+    "url": "https:\/\/www.vier.be\/video\/auwch\/auwch-s3\/auwch-s3-aflevering-5",
+    "nodeId": "30723",
+    "title": "Auwch_ - S3 - Aflevering 5",
+    "description": "De foemp gaat trouwen met Livia. Axel en Ben kunnen natuurlijk niet ontbreken op zijn vrijgezellenfeestje, ook al is dat dik tegen de zin van Axel.",
+    "type": "video-long_form",
+    "program": "Auwch_",
+    "programId": "365",
+    "programUuid": "66c7e887-b468-4e2b-b0f1-534ffc51c327",
+    "programKey": "auwch",
+    "tags": [
+      "Auwch_",
+      "Volledige Aflevering"
+    ],
+    "publishDate": 1584045900,
+    "unpublishDate": 1672605900,
+    "author": "ken.ceulemans@sbsbelgium.be",
+    "notificationsScore": 17
+  },
+  "pageUuid": "1abd0018-ccc5-4635-871c-fd3082639919",
+  "parentalRating": "12+",
+  "path": "",
+  "program": {
+    "title": "Auwch_",
+    "poster": "https:\/\/images.viervijfzes.be\/www.vier.be\/production\/2020-02\/auwchmp-q5hc5r.jpg?auto=format\u0026fit=crop\u0026h=590\u0026ixlib=php-1.1.0\u0026q=95\u0026w=410\u0026s=38200a4598b02fcf3fb28db0ffac92a6"
+  },
+  "seasonNumber": 3,
+  "seekableFrom": 1584047401,
+  "title": "Auwch_ - S3 - Aflevering 5",
+  "type": "long_form",
+  "unpublishDate": 1672605900,
+  "videoUuid": "b73bfbba-11aa-4a01-a614-066a1251e3a2",
+  "whatsonId": "10137607007678527"
+}
+```
+
+Example:
+* https://www.vier.be/api/video/1abd0018-ccc5-4635-871c-fd3082639919
+
+
+## Video info
+To get the actual video stream, we need the `videoUuid` and make the same backend call as the Program info. This `videoUuid` is available in the Page info.
+
+* `https://api.viervijfzes.be/content/{videoUuid}` (authenticated)
+```json
+{
+    "video": {
+        "S": "https://stream1-vod.cdn1.sbs.prd.telenet-ops.be/geo/AUWCH_/S3/volledigeafleveringen/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx/AUWCH__3_5_F0269534/AUWCH__3_5_F0269534.m3u8"
+    }
+}
+```
+
+Example:
+* https://api.viervijfzes.be/content/b73bfbba-11aa-4a01-a614-066a1251e3a2
+
+---
+
+## Other endpoints
 
 * GET https://www.vier.be/api/content_tree (no auth needed)
-  
+
 * GET https://api.viervijfzes.be/notifications (`authorization` header required)
 ```json
 [
@@ -204,86 +476,21 @@ Interesting urls:
 ]
 ```
 
-* GET https://www.vier.be/api/video/e9c03e53-4895-47ed-a31e-03da9a0b6614 (no auth needed)
-  GET https://api.viervijfzes.be/content/e9c03e53-4895-47ed-a31e-03da9a0b6614 (`authorization` header required)
-
-```json
-{
-  "autoplay": false,
-  "cimTag": "vid.tvi.ep.vod.free",
-  "createdDate": 1556479170,
-  "description": "\u003Cp\u003EDe kandidaten zijn aangekomen in Ho Chi Minh City, de grootste stad van Vietnam. De kleine steegjes en achterbuurten van de stad vormen het decor voor een zenuwslopend eindspel, met een torenhoge inzet. Wie legt zijn kaarten op tafel?\u003C/p\u003E\r\n",
-  "duration": 3820,
-  "embedCta": null,
-  "enablePreroll": true,
-  "episodeNumber": 8,
-  "episodeTitle": "S7 - Aflevering 8",
-  "hasProductPlacement": false,
-  "image": "https://images.viervijfzes.be/www.vier.be/production/meta/p1140174-pqoli6.JPG?auto=format\u0026fit=max\u0026h=720\u0026ixlib=php-1.1.0\u0026q=65\u0026w=1280\u0026s=ad286f2ce519f014409fc6a8e1843416",
-  "isProtected": true,
-  "isSeekable": true,
-  "isStreaming": false,
-  "link": "/video/de-mol/de-mol-2019/de-mol-seizoen-7-aflevering-8",
-  "midrollOffsets": [
-    1276,
-    2725
-  ],
-  "pageInfo": {
-    "site": "vier",
-    "url": "https://www.vier.be/video/de-mol/de-mol-2019/de-mol-seizoen-7-aflevering-8",
-    "nodeId": "25359",
-    "title": "De Mol - Seizoen 7 - Aflevering 8",
-    "description": "De kandidaten zijn aangekomen in Ho Chi Minh City, de grootste stad van Vietnam. De kleine steegjes en achterbuurten van de stad vormen het decor voor een zenuwslopend eindspel.",
-    "type": "video-long_form",
-    "program": "De Mol",
-    "programId": "337",
-    "programUuid": "7f9c4278-8372-47ef-9cc8-cc10c7b7c9f5",
-    "programKey": "de_mol",
-    "tags": [
-      "De Mol",
-      "Volledige Aflevering",
-      "Seizoen 2019",
-      "Vietnam"
-    ],
-    "publishDate": 1556479170,
-    "unpublishDate": 0,
-    "author": "Wouter",
-    "notificationsScore": 17
-  },
-  "pageUuid": "e9c03e53-4895-47ed-a31e-03da9a0b6614",
-  "parentalRating": "",
-  "path": "",
-  "program": {
-    "title": "De Mol",
-    "poster": "https://images.viervijfzes.be/www.vier.be/production/2020-02/onlinempl1050x1500demol2020-q5y2eg.jpg?auto=format\u0026fit=crop\u0026h=590\u0026ixlib=php-1.1.0\u0026q=95\u0026w=410\u0026s=502e63c1887875d409865a548a83ff11"
-  },
-  "seasonNumber": 7,
-  "seekableFrom": 1583939179,
-  "title": "De Mol - Seizoen 7 - Aflevering 8",
-  "type": "long_form",
-  "unpublishDate": "",
-  "videoUuid": "1f291b18-a50d-494a-a19d-a38b8945c62b",
-  "whatsonId": "10138413273449527"
-}
-```
-
-* GET https://images.viervijfzes.be/www.vier.be/production/meta/tnwallpaper3840x2160demol2020-q5y6k8.jpg?auto=format&fit=crop&h=752&ixlib=php-1.1.0&q=85&w=1394&s=5f78f68246dc3f40673acaa2d5f21451
-
 * POST https://api.viervijfzes.be/email/change
   - step
   - uuid
   - old_email
   - new_email
-  
+
 * POST https://api.viervijfzes.be/email/get
   - id
-  
+
 * POST https://api.viervijfzes.be/email/sync
   - email
-  
+
 * POST https://api.viervijfzes.be/email/valid
   - email
-  
+
 * GET https://api.viervijfzes.be/notifications
 
 * POST https://api.viervijfzes.be/personalization
@@ -292,21 +499,21 @@ Interesting urls:
   - Domain
   - Email
   - Url
-  
+
 * POST https://api.viervijfzes.be/search
   - query
   - sites ('vier', 'vijf', 'zes')
   - page
   - mode: 'byDate'
-  
+
 * POST https://api.viervijfzes.be/webform
   - FormId
   - Created
   - UserName: Wieni
   - Blob
-  
+
 * PUT https://api2.viervijfzes.be/selligent/lists/
   - options
-  
+
 * POST https://api2.viervijfzes.be/selligent/newsletter/
   - email

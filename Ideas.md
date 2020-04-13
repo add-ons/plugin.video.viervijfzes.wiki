@@ -1,10 +1,12 @@
 Here's a list of possible ideas:
+- Integrate with Up Next
 - Add "featured"
   - #lockdown, Onlangs toegevoegd, Meest bekeken, Het beste van VIER, Entertainment, Human Interest, Fictie
 - Add program tags
   - Nieuw seizoen, 16+, Nieuw
 - Add episode/clips tags
   - Exclusief online, Preview, Niet op tv
+- Add PG information
 - Show clips (optionally)
 - Show "Recently added" list (based on cache)
 - Show "Soon to be offline" list (based on cache)

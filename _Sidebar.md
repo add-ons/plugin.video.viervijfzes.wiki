@@ -4,4 +4,6 @@
 - [[Installatie]]
 
 **Development:**
-- [[API]]
+- [[API (Authentication)|API:-Auth]]
+- [[API (EPG)|API:-EPG]]
+- [[API (Content)|API:-Content]]
